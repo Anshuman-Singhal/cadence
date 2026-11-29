@@ -1,0 +1,18 @@
+body { font-family: system-ui, sans-serif; background: #111318; color: #e8eaf0; margin: 0; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { margin: 0; font-size: 2.2rem; letter-spacing: 0.02em; }
+.tagline { color: #aab0c0; margin-top: 4px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 20px 0; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: #aab0c0; }
+input, select, button { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid #33384a; background: #1d2130; color: #e8eaf0; }
+button { cursor: pointer; background: #2b6cb0; border-color: #2b6cb0; font-weight: 600; }
+button:disabled { opacity: 0.45; cursor: default; }
+.summary { font-weight: 600; }
+.progression { color: #aab0c0; }
+canvas { width: 100%; background: #1a1e2c; border-radius: 12px; }
+.legend { color: #aab0c0; font-size: 0.9rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 16px; }
+.dot.melody { background: #f6c453; }
+.dot.bass { background: #4ecdc4; }
+.dot.chords { background: #7b8cff; }
+.dot.drums { background: #ff6b6b; }

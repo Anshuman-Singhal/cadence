@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cadence: seeded songwriting engine</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>cadence</h1>
+  <p class="tagline">Songs composed by rules, not by a model. Pick a seed, hear the same song every time.</p>
+
+  <section class="controls">
+    <label>Seed <input id="seed" type="number" value="42"></label>
+    <button id="random-seed" type="button">Random seed</button>
+    <label>Mood
+      <select id="mood">
+        <option value="hopeful">hopeful</option>
+        <option value="driving">driving</option>
+        <option value="melancholy">melancholy</option>
+        <option value="dreamy">dreamy</option>
+        <option value="groovy">groovy</option>
+      </select>
+    </label>
+    <label>Key
+      <select id="key">
+        <option value="">from seed</option>
+        <option>C</option><option>D</option><option>E</option>
+        <option>F</option><option>G</option><option>A</option>
+      </select>
+    </label>
+    <label>Tempo <input id="tempo" type="number" value="" placeholder="from mood"></label>
+    <label>Bars
+      <select id="bars">
+        <option value="8">8</option>
+        <option value="16" selected>16</option>
+        <option value="32">32</option>
+      </select>
+    </label>
+    <button id="generate" type="button">Generate</button>
+    <button id="play" type="button" disabled>Play</button>
+    <button id="download" type="button" disabled>Download MIDI</button>
+  </section>
+
+  <p id="summary" class="summary">Press Generate to compose a song.</p>
+  <p id="progression" class="progression"></p>
+
+  <canvas id="roll" width="960" height="320"></canvas>
+  <p class="legend"><span class="dot melody"></span> melody
+    <span class="dot bass"></span> bass
+    <span class="dot chords"></span> pad
+    <span class="dot drums"></span> drums</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
