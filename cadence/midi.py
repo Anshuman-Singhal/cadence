@@ -2,9 +2,9 @@
 
 Format 0 (single track), 480 ticks per quarter note. All song events
 are merged, sorted by tick, and encoded with delta times. No libraries:
-variable-length quantities and running status are handled by hand, and
-the output is verified by the test suite (header, tempo meta event,
-note on/off pairing, end-of-track marker).
+variable-length quantities are handled by hand, and every event writes
+its own status byte (running status is not used). The test suite checks
+the header, the tempo meta event, and the end-of-track marker.
 """
 
 PPQ = 480

@@ -7,9 +7,11 @@ a network: the composition rules are the point.
 
 Structure: a song is a list of bars. Each bar carries one chord from
 the mood's progression, a bass line, a chord pad, a melody, and a drum
-pattern. Sections (intro, verse, chorus, outro) change density and
-velocity, and the melody follows a phrase arc: it climbs toward the
-middle of each 4-bar phrase and settles at the end.
+pattern. Sections (intro, verse, chorus, outro) change velocity, and
+the bass drops its beat 3 note in the intro. Melody density is set by
+the mood for the whole song, not per section: SECTION_DENSITY below is
+defined but never read. On the last bar of each 4-bar group, the note
+at slot 6, if one is played, is snapped to a chord tone.
 """
 
 import random
@@ -183,7 +185,7 @@ def compose(seed, mood="hopeful", key=None, tempo=None, bars=16):
         previous = voiced
         pad.append(voiced)
 
-    # Bass: root on beat 1, fifth or third on beat 3, sparse in intro.
+    # Bass: root on beat 1, fifth on beat 3, root only in the intro.
     bass = []
     for bar_index, degree in enumerate(bars_chords):
         section = section_for(bar_index, bars)

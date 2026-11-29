@@ -94,7 +94,10 @@ def voice_lead(previous, notes):
 
     Tries -12, 0, and +12 and keeps the shift with the smallest total
     movement, which is what keeps pad chords from jumping around.
-    Returns notes in the 48-72 range when no previous voicing exists.
+    Candidates that would fall outside 48-84 are skipped, and if all
+    three are skipped the notes are returned unshifted. When there is
+    no previous voicing, the notes are also returned unshifted, exactly
+    as ``chord_notes`` built them.
     """
     if previous is None:
         return notes

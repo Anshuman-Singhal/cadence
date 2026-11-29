@@ -7,6 +7,10 @@ melody, and drums) that sounds the same every time you play that seed,
 and different for every other seed. Open the browser studio, press
 Generate, press Play, and you are listening to rules, not a recording.
 
+For the full picture (how the theory, melody walk, MIDI writer, and
+studio fit together, and where the limits are), read
+[DEEP-DIVE.md](DEEP-DIVE.md).
+
 ## What it does
 
 - **Five moods, five musical personalities.** Hopeful (bright major),
@@ -92,6 +96,7 @@ web/
 tests/
   test_cadence.py   13 tests: theory, determinism, melody rules, MIDI bytes
 demo.sh        tests plus three composed songs
+DEEP-DIVE.md   how the system works in detail, and its known limits
 ```
 
 ## What a recruiter should notice
