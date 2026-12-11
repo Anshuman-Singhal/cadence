@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from cadence.cli import main as cli_main
 from cadence.compose import MOODS, compose
 from cadence.midi import to_midi_bytes
 from cadence.theory import (
@@ -78,6 +79,15 @@ class TestCompose(unittest.TestCase):
             song = compose(seed=11, mood=mood, bars=4)
             self.assertGreater(len(song["tracks"]["melody"]), 0)
             self.assertGreater(len(song["tracks"]["drums"]), 0)
+
+    def test_lowercase_key_accepted(self):
+        self.assertEqual(compose(seed=1, key="c", bars=4),
+                         compose(seed=1, key="C", bars=4))
+        self.assertEqual(compose(seed=1, key="f#", bars=4)["key"], "F#")
+
+    def test_cli_bad_input_is_usage_error_not_traceback(self):
+        self.assertEqual(cli_main(["compose", "--bars", "0"]), 2)
+        self.assertEqual(cli_main(["compose", "--key", "H"]), 2)
 
     def test_bad_inputs_rejected(self):
         with self.assertRaises(ValueError):

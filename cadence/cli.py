@@ -48,7 +48,13 @@ def main(argv=None):
     serve_parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args(argv)
     if args.command == "compose":
-        return _run_compose(args)
+        try:
+            return _run_compose(args)
+        except ValueError as exc:
+            # Bad bars/tempo/key from the command line is a usage error,
+            # not a crash: one line on stderr, exit code 2 like argparse.
+            print("error: %s" % exc, file=sys.stderr)
+            return 2
     from .server import serve
     return serve(host=args.host, port=args.port)
 

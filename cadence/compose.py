@@ -159,7 +159,8 @@ def compose(seed, mood="hopeful", key=None, tempo=None, bars=16):
     spec = MOODS[mood]
     scale = spec["scale"]
     rng = random.Random(seed)
-    tonic = key or rng.choice(TONICS)
+    # Keys are case-insensitive on the way in: "c" and "f#" mean C and F#.
+    tonic = key.strip().upper() if isinstance(key, str) and key.strip() else rng.choice(TONICS)
     if tonic not in NOTE_TO_PC:
         raise ValueError("unknown key %r" % tonic)
     if tempo is None:

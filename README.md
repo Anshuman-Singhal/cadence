@@ -63,7 +63,7 @@ download, works fully offline.
 # full verification: tests, then three songs in three moods (under 30 seconds)
 bash demo.sh
 
-# tests only (13 tests)
+# tests only (15 tests)
 python3 -m unittest discover -s tests -v
 
 # compose one song to JSON and MIDI
@@ -94,7 +94,7 @@ web/
   app.js       WebAudio playback, no samples
   style.css
 tests/
-  test_cadence.py   13 tests: theory, determinism, melody rules, MIDI bytes
+  test_cadence.py   15 tests: theory, determinism, melody rules, MIDI bytes
 demo.sh        tests plus three composed songs
 DEEP-DIVE.md   how the system works in detail, and its known limits
 ```
